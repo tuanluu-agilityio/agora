@@ -1,0 +1,39 @@
+# Slack App Manifest cho Agora.
+# Dán toàn bộ nội dung file này khi tạo app tại https://api.slack.com/apps
+# (Create New App -> From a manifest). Xem hướng dẫn trong README.md.
+display_information:
+  name: Agora
+  description: Trò chuyện và tranh luận với các triết gia
+  background_color: "#3b2f2a"
+features:
+  bot_user:
+    display_name: Agora
+    always_online: true
+  slash_commands:
+    - command: /debate
+      description: Mở một cuộc tranh luận giữa các triết gia
+      usage_hint: "Chủ đề | Socrates, Nietzsche, Lão Tử | 3"
+      should_escape: false
+    - command: /trietgia
+      description: Xem các triết gia trong channel này và cách gọi họ
+      should_escape: false
+oauth_config:
+  scopes:
+    bot:
+      - app_mentions:read      # nhận @Agora
+      - channels:history       # đọc lịch sử thread để triết gia nhớ cuộc trò chuyện
+      - channels:read          # biết tên channel để chọn đúng nhóm triết gia
+      - chat:write             # gửi tin nhắn
+      - chat:write.customize   # gửi tin dưới tên + avatar của từng triết gia
+      - commands               # /debate, /trietgia
+      - reactions:write        # hiện 🤔 khi đang suy nghĩ
+settings:
+  event_subscriptions:
+    bot_events:
+      - app_mention
+      - message.channels       # để trả lời tiếp trong thread mà không cần @Agora
+  interactivity:
+    is_enabled: false
+  org_deploy_enabled: false
+  socket_mode_enabled: true
+  token_rotation_enabled: false

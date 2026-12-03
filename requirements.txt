@@ -1,0 +1,4 @@
+anthropic>=2.16
+slack_bolt>=1.30
+PyYAML>=6.0
+python-dotenv>=1.0

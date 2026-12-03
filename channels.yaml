@@ -1,0 +1,38 @@
+# Cấu hình các group (channel Slack) của Agora.
+# Mỗi id trong `members` tương ứng với một file personas/<id>.md
+# Người Dẫn Đường (nguoi_dan_duong) có mặt ở mọi channel.
+
+defaults:
+  max_speakers: 3          # số triết gia tối đa router tự chọn cho một câu hỏi
+  allow_guests: true       # cho phép gọi đích danh triết gia không thuộc channel
+  always_present: [nguoi_dan_duong]
+
+channels:
+  tay-co-dai:
+    title: "Phương Tây cổ đại"
+    time_mode: dung_lich_su
+    members: [socrates, aristotle, epicurus, marcus_aurelius, diogenes]
+
+  phuong-dong:
+    title: "Phương Đông"
+    time_mode: dung_lich_su
+    members: [khong_tu, lao_tu, trang_tu, han_phi_tu, vuong_duong_minh, tran_nhan_tong]
+
+  can-dai:
+    title: "Cận đại"
+    time_mode: dung_lich_su
+    members: [machiavelli, descartes, hume, rousseau, kant]
+
+  hien-dai:
+    title: "Hiện đại"
+    time_mode: dung_lich_su
+    members: [mill, schopenhauer, kierkegaard, marx, nietzsche, william_james,
+              russell, sartre, beauvoir, camus, arendt]
+
+  dai-hoi:
+    title: "Đại hội: tất cả triết gia"
+    time_mode: xuyen_thoi_gian
+    members: all
+
+# Để dành cho sau này: plato, mac_tu, long_tho, spinoza, popper,
+# wittgenstein, foucault, ayn_rand

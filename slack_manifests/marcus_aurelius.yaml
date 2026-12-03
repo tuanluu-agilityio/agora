@@ -1,0 +1,36 @@
+# Slack App Manifest cho Marcus Aurelius (Agora)
+# Dán vào https://api.slack.com/apps -> Create New App -> From a manifest -> YAML
+# Sau khi cài, thêm vào .env:
+#   SLACK_BOT_TOKEN__MARCUS_AURELIUS=xoxb-...
+#   SLACK_APP_TOKEN__MARCUS_AURELIUS=xapp-...
+display_information:
+  name: Marcus Aurelius
+  description: Chủ nghĩa Khắc kỷ (Stoicism) · Agora
+  background_color: '#7a4b2a'
+features:
+  app_home:
+    home_tab_enabled: false
+    messages_tab_enabled: true
+    messages_tab_read_only_enabled: false
+  bot_user:
+    display_name: Marcus Aurelius
+    always_online: true
+oauth_config:
+  scopes:
+    bot:
+    - app_mentions:read
+    - channels:history
+    - channels:read
+    - chat:write
+    - im:history
+    - reactions:write
+settings:
+  event_subscriptions:
+    bot_events:
+    - app_mention
+    - message.im
+  interactivity:
+    is_enabled: false
+  org_deploy_enabled: false
+  socket_mode_enabled: true
+  token_rotation_enabled: false
