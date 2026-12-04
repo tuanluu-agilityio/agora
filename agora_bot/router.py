@@ -11,6 +11,10 @@ from .personas import GUIDE_ID, PersonaRegistry
 
 log = logging.getLogger(__name__)
 
+# Số triết gia router chọn trong trường hợp thường; chỉ vượt mức này (tới max_speakers
+# của channel) khi người dùng muốn nghe nhiều quan điểm.
+DEFAULT_SPEAKERS = 3
+
 _ROUTER_RULES = """Bạn là bộ điều phối của Agora, một nhóm chat Slack nơi người dùng (người mới học triết) trò chuyện với các triết gia.
 Nhiệm vụ: đọc tin nhắn mới nhất của người dùng và chọn AI sẽ trả lời, theo THỨ TỰ lên tiếng.
 
@@ -19,8 +23,9 @@ Quy tắc:
 2. Nếu người dùng đang đáp lại trực tiếp một triết gia vừa nói trong thread, chọn triết gia đó; có thể thêm MỘT người có góc nhìn đối lập nếu thật sự đáng.
 3. Nếu người dùng hỏi nghĩa thuật ngữ, nhờ tóm tắt, hỏi nên hỏi ai, hỏi cách dùng Agora, hoặc chỉ chào hỏi xã giao: chỉ chọn nguoi_dan_duong.
 4. Nếu người dùng có dấu hiệu khủng hoảng tinh thần, tuyệt vọng hay muốn tự làm hại bản thân: chỉ chọn nguoi_dan_duong.
-5. Còn lại: chọn từ 1 đến {max_speakers} triết gia LIÊN QUAN nhất và có góc nhìn KHÁC NHAU rõ rệt (ưu tiên đối lập). Câu hỏi đơn giản thì 1–2 người là đủ. Không chọn nguoi_dan_duong trong trường hợp này.
-6. Chỉ dùng id trong danh sách bên dưới.
+5. Còn lại: chọn từ 1 đến {base_speakers} triết gia LIÊN QUAN nhất và có góc nhìn KHÁC NHAU rõ rệt (ưu tiên đối lập). Câu hỏi đơn giản thì 1–2 người là đủ. Không chọn nguoi_dan_duong trong trường hợp này.
+6. Nếu người dùng muốn nghe NHIỀU quan điểm (vd "mọi người nghĩ sao", "các triết gia khác thì sao", "cho mình nghe nhiều góc nhìn", "ai cũng được, càng nhiều càng tốt") hoặc nêu một con số cụ thể, được chọn nhiều hơn, tối đa {max_speakers} người. Mỗi người phải mang một góc nhìn thật sự khác, không chọn người chỉ lặp lại ý người trước.
+7. Chỉ dùng id trong danh sách bên dưới.
 
 Thành viên channel #{channel}:
 {members}
@@ -57,7 +62,8 @@ class Router:
     def choose_responders(self, cfg: ChannelConfig, turns: list[Turn]) -> list[str]:
         guests = [p for p in self.registry.personas if p not in cfg.members] if cfg.allow_guests else []
         system = _ROUTER_RULES.format(
-            max_speakers=cfg.max_speakers,
+            base_speakers=min(DEFAULT_SPEAKERS, max(cfg.max_speakers, 1)),
+            max_speakers=max(cfg.max_speakers, 1),
             channel=cfg.key,
             members=self._cards(cfg.members),
             guests=("\nKhách mời (CHỈ chọn khi người dùng gọi đích danh):\n" + self._cards(guests)) if guests else "",

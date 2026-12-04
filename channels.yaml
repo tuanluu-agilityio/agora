@@ -3,7 +3,8 @@
 # Người Dẫn Đường (nguoi_dan_duong) có mặt ở mọi channel.
 
 defaults:
-  max_speakers: 3          # số triết gia tối đa router tự chọn cho một câu hỏi
+  max_speakers: 6          # số triết gia tối đa router tự chọn cho một câu hỏi
+                           # (thường chọn 1–3; chỉ lên tới mức này khi người dùng muốn nghe nhiều quan điểm)
   allow_guests: true       # cho phép gọi đích danh triết gia không thuộc channel
   always_present: [nguoi_dan_duong]
 
@@ -33,6 +34,7 @@ channels:
     title: "Đại hội: tất cả triết gia"
     time_mode: xuyen_thoi_gian
     members: all
+    max_speakers: 8        # channel đông người nhất, cho phép nghe nhiều góc nhìn hơn
 
 # Để dành cho sau này: plato, mac_tu, long_tho, spinoza, popper,
 # wittgenstein, foucault, ayn_rand
