@@ -96,6 +96,7 @@ Muốn đổi người thì xoá app cũ (*Basic Information*, kéo xuống cu�
 | Bạn gõ | Điều gì xảy ra |
 |---|---|
 | `@Agora Làm sao để bớt lo âu về tương lai?` | Agora tự chọn 1–3 triết gia phù hợp và có góc nhìn khác nhau |
+| `@Agora Mọi người nghĩ sao về cái chết? Cho mình nghe nhiều quan điểm nhé` | Muốn nghe nhiều góc nhìn: Agora chọn thêm người, tối đa `max_speakers` của channel (mặc định 6, #dai-hoi là 8). Chỉnh trong `channels.yaml` |
 | `@Agora Kant, Mill: có nên nói dối để cứu bạn?` | Hỏi đích danh, gọi được cả triết gia ở group khác |
 | Trả lời trong thread | Nói tiếp, không cần @Agora; các triết gia nhớ cả thread |
 | `@Agora Người Dẫn Đường: chủ nghĩa hiện sinh là gì?` | Nhờ giải thích thuật ngữ, tóm tắt, hoặc gợi ý nên hỏi ai |
